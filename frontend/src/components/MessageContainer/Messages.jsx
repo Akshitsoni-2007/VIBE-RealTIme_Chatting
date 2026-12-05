@@ -117,7 +117,7 @@ const Messages = () => {
     scrolledUserIdRef.current = selectedUser?._id;
   }, [messages, isLoading, selectedUser?._id, authUser?._id]);
 
-  const timeline = useMemo(() => buildTimeline(messages ?? []), [messages]);
+  const timeline = useMemo(() => buildTimeline(Array.isArray(messages) ? messages : []), [messages]);
 
   if (isLoading) return <ThreadSkeleton />;
 
