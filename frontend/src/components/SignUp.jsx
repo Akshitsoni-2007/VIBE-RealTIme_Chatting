@@ -134,7 +134,7 @@ const SignUp = () => {
           <div className="flex items-center gap-4">
             <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-ink-800 ring-1 ring-white/10">
               <Blobatar
-                name={user.fullname || user.username || "VIBE"}
+                name={user.username || "VIBE"}
                 size={56}
                 background="circle"
                 alt=""
@@ -145,7 +145,7 @@ const SignUp = () => {
                 Create your account.
               </h1>
               <p className="mt-1 text-[13px] leading-snug text-mist-500">
-                Your avatar is drawn from your name.
+                Your avatar is drawn from your Username.
               </p>
             </div>
           </div>

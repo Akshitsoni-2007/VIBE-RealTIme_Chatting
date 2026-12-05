@@ -10,7 +10,7 @@ const NotFound = () => {
 
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute select-none font-serif text-[clamp(13rem,34vw,26rem)] leading-none text-white/[0.035]"
+        className="pointer-events-none absolute select-none font-serif text-[clamp(13rem,34vw,26rem)] leading-none text-white/[0.022]"
       >
         404
       </span>
