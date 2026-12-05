@@ -27,7 +27,7 @@ const OtherUser = ({ user }) => {
       <Avatar user={user} size={44} online={isOnline} />
 
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14.5px] font-medium leading-tight">
+        <span className="block truncate text-[14.5px] font-medium leading-tight ">
           {user.fullname}
         </span>
         <span className="mt-1 block truncate text-[12.5px] leading-none text-mist-500">

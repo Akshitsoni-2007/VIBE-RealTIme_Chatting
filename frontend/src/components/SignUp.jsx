@@ -3,11 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { Blobatar } from "blobatar/react";
+import { useTheme } from "../context/ThemeContext";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const GENDERS = ["male", "female"];
 
 const SignUp = () => {
+  const { theme } = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,7 +79,7 @@ const SignUp = () => {
     <div className="relative min-h-dvh w-full bg-ink-950 lg:grid lg:grid-cols-[1.05fr_0.95fr]">
       <aside className="relative hidden overflow-hidden lg:block">
         <img
-          src="/Moonlit_bg.png"
+          src={theme === "light" ? "/Light-mode-BG2.png" : "/Moonlit_bg.png"}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />

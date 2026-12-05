@@ -142,7 +142,6 @@
   --color-field-focus-border: rgba(155, 140, 255, 0.55);
   --color-field-focus-ring: rgba(124, 107, 245, 0.16);
   --color-shimmer: rgba(255, 255, 255, 0.05);
-  --color-error-text: #fecaca;
 
   --shadow-btn-primary: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px -14px rgba(124, 107, 245, 0.95);
   --shadow-btn-primary-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 30px -14px rgba(124, 107, 245, 1);
@@ -408,7 +407,7 @@
     border-radius: 0.875rem;
     padding: 0.5rem 0.625rem;
     text-align: left;
-    color: var(--color-mist-300);
+    color: var(--color-mist-100);
     transition:
       background-color 150ms ease,
       color 150ms ease;

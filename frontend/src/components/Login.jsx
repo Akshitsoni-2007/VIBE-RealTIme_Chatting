@@ -4,9 +4,11 @@ import toast from "react-hot-toast";
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { setAuthUser } from "../redux/userSlice";
+import { useTheme } from "../context/ThemeContext";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const Login = () => {
+  const { theme } = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
@@ -55,7 +57,7 @@ const Login = () => {
       {/* Editorial side: the world VIBE lives in */}
       <aside className="relative hidden overflow-hidden lg:block">
         <img
-          src="/Light-mode-BG2.png"
+          src={theme === "light" ? "/Light-mode-BG2.png" : "/Moonlit_bg.png"}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
