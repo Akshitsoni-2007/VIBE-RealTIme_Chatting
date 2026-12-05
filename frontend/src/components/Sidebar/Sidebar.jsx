@@ -79,6 +79,12 @@ const Sidebar = ({ onOpenProfile }) => {
             id="conversation-search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setSearch("");
+                event.currentTarget.blur();
+              }
+            }}
             type="text"
             placeholder="Search conversations"
             autoComplete="off"

@@ -29,7 +29,7 @@ const Message = ({ message, mine, isFirst, isLast, animate }) => {
 
         {isLast && message.createdAt && (
           <span
-            className={`mt-1 px-1 text-[10.5px] tabular-nums text-mist-600 ${
+            className={`mt-1 px-1 text-[11px] tabular-nums text-mist-500 ${
               mine ? "text-right" : "text-left"
             }`}
           >

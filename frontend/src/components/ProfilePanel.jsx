@@ -116,8 +116,8 @@ const ProfilePanel = ({ user, online, isSelf = false, onClose }) => {
             <Row label="Display name" value={user.fullname} />
             {user.gender && (
               <Row
-                label="Pronouns"
-                value={user.gender === "male" ? "He / him" : "She / her"}
+                label="Gender"
+                value={user.gender === "male" ? "Male" : "Female"}
               />
             )}
           </div>
