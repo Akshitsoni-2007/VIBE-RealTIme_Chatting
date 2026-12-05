@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import OtherUsers from "./OtherUsers.jsx";
 import Avatar from "../Avatar.jsx";
+import ThemeToggle from "../ThemeToggle.jsx";
 
 const Sidebar = ({ onOpenProfile }) => {
   const [search, setSearch] = useState("");
@@ -45,14 +46,17 @@ const Sidebar = ({ onOpenProfile }) => {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenProfile}
-          aria-label="Open your profile"
-          className="rounded-full transition-transform duration-150 active:scale-95"
-        >
-          <Avatar user={authUser} size={36} online dotRing="#0b0e16" />
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onOpenProfile}
+            aria-label="Open your profile"
+            className="rounded-full transition-transform duration-150 active:scale-95"
+          >
+            <Avatar user={authUser} size={36} online />
+          </button>
+        </div>
       </header>
 
       <div className="relative px-4 pb-3">

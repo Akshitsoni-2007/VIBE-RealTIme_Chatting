@@ -78,7 +78,6 @@ const MessageContainer = ({ onOpenProfile }) => {
             user={selectedUser}
             size={38}
             online={isOnline}
-            dotRing="#0b0e16"
           />
 
           <span className="min-w-0">

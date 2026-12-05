@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { setAuthUser } from "../redux/userSlice";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -41,8 +42,8 @@ const Login = () => {
     } catch (error) {
       setFormError(
         error.response?.data?.message ||
-          error.message ||
-          "Something went wrong. Please try again."
+        error.message ||
+        "Something went wrong. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -54,24 +55,27 @@ const Login = () => {
       {/* Editorial side: the world VIBE lives in */}
       <aside className="relative hidden overflow-hidden lg:block">
         <img
-          src="/Moonlit_bg.png"
+          src="/Light-mode-BG2.png"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/10" />
+        <div className="login-image-scrim" />
         <div className="pointer-events-none absolute inset-0 grain" />
 
         <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
-          <Link to="/" className="flex items-center gap-3">
-            <img
-              src="/VIBE_Favicon.png"
-              alt=""
-              className="h-9 w-9 rounded-[10px] object-contain ring-1 ring-white/15"
-            />
-            <span className="font-serif text-[26px] leading-none text-white">
-              VIBE
-            </span>
-          </Link>
+          <div className="flex items-center justify-between w-full">
+            <Link to="/" className="flex items-center gap-3">
+              <img
+                src="/VIBE_Favicon.png"
+                alt=""
+                className="h-9 w-9 rounded-[10px] object-contain ring-1 ring-white/15"
+              />
+              <span className="font-serif text-[26px] leading-none text-white">
+                VIBE
+              </span>
+            </Link>
+            <ThemeToggle />
+          </div>
 
           <div className="max-w-[30rem]">
             <p className="text-2xs font-medium uppercase tracking-[0.28em] text-mist-300/75">
@@ -88,7 +92,7 @@ const Login = () => {
             </p>
           </div>
 
-          <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-mist-500">
+          <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-white/75">
             VIBE · Connect. Chat. Vibe.
           </p>
         </div>
@@ -99,19 +103,19 @@ const Login = () => {
         <div className="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-accent-500/10 blur-3xl" />
 
         <div className="relative mx-auto w-full max-w-[380px]">
-          <Link
-            to="/"
-            className="mb-8 inline-flex items-center gap-2.5 lg:hidden"
-          >
-            <img
-              src="/VIBE_Favicon.png"
-              alt=""
-              className="h-8 w-8 rounded-[9px] object-contain ring-1 ring-white/10"
-            />
-            <span className="font-serif text-[22px] leading-none text-mist-50">
-              VIBE
-            </span>
-          </Link>
+          <div className="flex items-center justify-between mb-8 lg:hidden">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <img
+                src="/VIBE_Favicon.png"
+                alt=""
+                className="h-8 w-8 rounded-[9px] object-contain ring-1 ring-white/10"
+              />
+              <span className="font-serif text-[22px] leading-none text-mist-50">
+                VIBE
+              </span>
+            </Link>
+            <ThemeToggle />
+          </div>
 
           <h1 className="font-serif text-[34px] leading-tight text-mist-50">
             Welcome back.
@@ -180,7 +184,7 @@ const Login = () => {
             {formError && (
               <div
                 role="alert"
-                className="anim-fade flex items-start gap-2.5 rounded-xl border border-red-400/25 bg-red-500/[0.07] px-3.5 py-3 text-[13px] leading-snug text-red-200"
+                className="anim-fade flex items-start gap-2.5 rounded-xl border border-red-400/25 bg-red-500/[0.07] px-3.5 py-3 text-[13px] leading-snug text-[var(--color-error-text)]"
               >
                 <svg className="mt-px h-4 w-4 shrink-0 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 9v4m0 4h.01M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
@@ -212,7 +216,7 @@ const Login = () => {
             New to VIBE?{" "}
             <Link
               to="/register"
-              className="font-medium text-accent-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="font-medium text-accent-300 underline-offset-4 transition-colors hover:text-mist-50 hover:underline"
             >
               Create an account
             </Link>

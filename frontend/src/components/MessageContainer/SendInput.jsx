@@ -68,7 +68,28 @@ const SendInput = () => {
             disabled={!canSend}
             aria-label="Send message"
             aria-busy={isSending}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_26px_-14px_rgba(124,107,245,0.95)] transition-[background-color,transform,box-shadow] duration-150 hover:bg-accent-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_30px_-14px_rgba(124,107,245,1)] active:scale-95 active:bg-accent-600 disabled:bg-ink-750 disabled:text-mist-600 disabled:shadow-none disabled:active:scale-100"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-500 text-white transition-[background-color,transform,box-shadow] duration-150 hover:bg-accent-400 active:scale-95 active:bg-accent-600 disabled:bg-ink-750 disabled:text-mist-600 disabled:shadow-none disabled:active:scale-100"
+            style={{
+              boxShadow: "var(--shadow-btn-primary)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.boxShadow = "var(--shadow-btn-primary-hover)";
+            }}
+            onMouseLeave={(e) => {
+              if (!e.currentTarget.disabled) {
+                e.currentTarget.style.boxShadow = "var(--shadow-btn-primary)";
+              }
+            }}
+            onMouseDown={(e) => {
+              if (!e.currentTarget.disabled) {
+                e.currentTarget.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.1)";
+              }
+            }}
+            onMouseUp={(e) => {
+              if (!e.currentTarget.disabled) {
+                e.currentTarget.style.boxShadow = "var(--shadow-btn-primary-hover)";
+              }
+            }}
           >
             {isSending ? (
               <svg
