@@ -18,13 +18,16 @@ const OtherUser = ({ user }) => {
       className="rail-row"
     >
       {isSelected && (
-        <span className="absolute left-1 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-accent-400" />
+        <span
+          className="absolute left-1 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full"
+          style={{ backgroundColor: "var(--color-highlight)" }}
+        />
       )}
 
-      <Avatar user={user} size={44} online={isOnline} dotRing="#0b0e16" />
+      <Avatar user={user} size={44} online={isOnline} />
 
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14.5px] font-medium leading-tight">
+        <span className="block truncate text-[14.5px] font-medium leading-tight ">
           {user.fullname}
         </span>
         <span className="mt-1 block truncate text-[12.5px] leading-none text-mist-500">

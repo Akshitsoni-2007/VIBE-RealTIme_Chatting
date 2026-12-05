@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const NotFound = () => {
   return (
@@ -8,9 +9,13 @@ const NotFound = () => {
       </div>
       <div className="pointer-events-none absolute inset-0 grain" />
 
+      <div className="absolute top-6 right-6 z-10">
+        <ThemeToggle />
+      </div>
+
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute select-none font-serif text-[clamp(13rem,34vw,26rem)] leading-none text-white/[0.022]"
+        className="pointer-events-none absolute select-none font-serif text-[clamp(13rem,34vw,26rem)] leading-none text-mist-50/[0.03]"
       >
         404
       </span>

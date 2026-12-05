@@ -54,7 +54,8 @@ const ProfilePanel = ({ user, online, isSelf = false, onClose }) => {
         type="button"
         aria-label="Close profile"
         onClick={onClose}
-        className="anim-fade absolute inset-0 bg-black/60 backdrop-blur-[2px]"
+        className="anim-fade absolute inset-0 backdrop-blur-[2px]"
+        style={{ backgroundColor: "var(--color-backdrop)" }}
       />
 
       <div
@@ -83,7 +84,7 @@ const ProfilePanel = ({ user, online, isSelf = false, onClose }) => {
         <div className="flex flex-col items-center px-6 pb-7 pt-4 text-center">
           <div className="relative">
             <div className="absolute inset-0 -z-10 rounded-full bg-accent-500/25 blur-2xl" />
-            <Avatar user={user} size={92} online={online} dotRing="#0b0e16" />
+            <Avatar user={user} size={92} online={online} />
           </div>
 
           <h2
@@ -137,7 +138,7 @@ const ProfilePanel = ({ user, online, isSelf = false, onClose }) => {
                 type="button"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
-                className="btn-quiet w-full text-mist-400 hover:border-red-400/30 hover:bg-red-500/10 hover:text-red-300"
+                className="btn-quiet w-full text-mist-400 hover:border-red-400/30 hover:bg-red-500/10 hover:text-[var(--color-error-text)]"
               >
                 {isLoggingOut ? "Logging out…" : "Log out"}
               </button>

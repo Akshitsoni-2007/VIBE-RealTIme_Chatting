@@ -9,7 +9,7 @@ const Avatar = ({
   user,
   size = 40,
   online = false,
-  dotRing = "#10141d",
+  dotRing = "var(--color-avatar-ring)",
   className = "",
 }) => {
   const name = user?.fullname || user?.username || "VIBE";

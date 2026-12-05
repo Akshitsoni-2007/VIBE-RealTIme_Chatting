@@ -124,7 +124,7 @@ const Messages = () => {
   if (error) {
     return (
       <div className="anim-fade relative z-10 flex flex-1 flex-col items-center justify-center px-8 pb-10 text-center">
-        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-red-400/20 bg-red-500/[0.08] text-red-300">
+        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-red-400/20 bg-red-500/[0.08] text-[var(--color-error-text)]">
           <svg
             className="h-5 w-5"
             fill="none"
