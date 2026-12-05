@@ -26,7 +26,7 @@ const useGetMessages = () => {
         const res = await axios.get(
           `${import.meta.env.VITE_API_URL}/api/v1/message/${selectedUser?._id}`
         );
-        if (!cancelled) dispatch(setMessage(res.data));
+        if (!cancelled) dispatch(setMessage(Array.isArray(res.data) ? res.data : []));
       } catch (err) {
         console.log(err);
         if (!cancelled) setError("failed");
