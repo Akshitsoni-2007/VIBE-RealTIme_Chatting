@@ -37,17 +37,28 @@ const App = () => {
   useEffect(() => {
     if (authUser) {
       const socketio = io(import.meta.env.VITE_API_URL, {
-        query: {
-          userId: authUser._id
-        }
+        withCredentials: true,
+        transports: ["websocket"]
       })
       dispatch(setSocket(socketio))
 
       socketio.on('getOnlineUsers', (onlineUsers) => {
         dispatch(setOnlineUsers(onlineUsers))
       });
+      socketio.on("connect_error", (error) => {
+        dispatch(setOnlineUsers([]));
+        console.error("Socket connection failed:", error.message);
+      });
+
+      socketio.on("disconnect", () => {
+        dispatch(setOnlineUsers([]));
+      });
+
       return () => {
+        socketio.removeAllListeners();
         socketio.close();
+        dispatch(setOnlineUsers([]));
+        dispatch(setSocket(null));
       }
 
     } else {

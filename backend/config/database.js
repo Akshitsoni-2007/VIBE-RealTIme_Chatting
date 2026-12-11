@@ -1,11 +1,24 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
+
+let connectionPromise = null;
 
 const connectDB = async () => {
-    await mongoose.connect(process.env.MONGO_URI).then(()=>{
-        console.log("DB connected")
-    }).catch((err)=>{
-        console.error(err)
-    })
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
+    }
+
+    if (!connectionPromise) {
+        connectionPromise = mongoose.connect(process.env.MONGO_URI)
+            .then((instance) => {
+                console.log("DB connected");
+                return instance.connection;
+            })
+            .finally(() => {
+                connectionPromise = null;
+            });
+    }
+
+    return connectionPromise;
 };
 
 export default connectDB;

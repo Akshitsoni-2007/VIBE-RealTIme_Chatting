@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/api/v1/:path*",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/socket.io/:path*",
+      "destination": "/api/server"
+    }
+  ]
+}
