@@ -4,43 +4,62 @@ import axios from "axios";
 import { setMessage } from "../redux/messageSlice.js";
 
 const useGetMessages = () => {
-  const { selectedUser } = useSelector((store) => store.user);
+  const { selectedUser } = useSelector(store => store.user);
+  const { socket } = useSelector(store => store.socket);
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
-
-  const refetch = useCallback(() => setReloadKey((key) => key + 1), []);
+  const refetch = useCallback(() => setReloadKey(key => key + 1), []);
 
   useEffect(() => {
+    if (!selectedUser?._id) return;
     let cancelled = false;
+    let busy = false;
+    const controller = new AbortController();
+    dispatch(setMessage([]));
+    setIsLoading(true);
+    setError(null);
 
-    const fetchMessages = async () => {
-      setIsLoading(true);
-      setError(null);
-      // Never show the previous conversation's thread while the next one loads.
-      dispatch(setMessage([]));
-
+    const fetchMessages = async (initial = false) => {
+      if (busy || cancelled) return;
+      busy = true;
       try {
-        axios.defaults.withCredentials = true;
         const res = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/v1/message/${selectedUser?._id}`
+          `${import.meta.env.VITE_API_URL}/api/v1/message/${selectedUser._id}`,
+          { withCredentials: true, signal: controller.signal }
         );
-        if (!cancelled) dispatch(setMessage(Array.isArray(res.data) ? res.data : []));
+        if (!cancelled) {
+          dispatch(setMessage(Array.isArray(res.data) ? res.data : []));
+          setError(null);
+        }
       } catch (err) {
-        console.log(err);
-        if (!cancelled) setError("failed");
+        if (!cancelled && initial) setError("failed");
       } finally {
+        busy = false;
         if (!cancelled) setIsLoading(false);
       }
     };
 
-    if (selectedUser?._id) fetchMessages();
+    void fetchMessages(true);
+    const refresh = () => void fetchMessages();
+    // MongoDB-backed fallback when sockets land on different instances.
+    const timer = setInterval(() => {
+      if (!document.hidden) refresh();
+    }, 4000);
+    socket?.on("connect", refresh);
+    socket?.on("newMessage", refresh);
+    window.addEventListener("focus", refresh);
 
     return () => {
       cancelled = true;
+      controller.abort();
+      clearInterval(timer);
+      socket?.off("connect", refresh);
+      socket?.off("newMessage", refresh);
+      window.removeEventListener("focus", refresh);
     };
-  }, [selectedUser?._id, reloadKey, dispatch]);
+  }, [selectedUser?._id, reloadKey, dispatch, socket]);
 
   return { isLoading, error, refetch };
 };

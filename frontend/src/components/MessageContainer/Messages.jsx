@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useSelector } from "react-redux";
 import Message from "./Message.jsx";
 import useGetMessages from "../../hooks/useGetMessages.js";
-import useGetRealTimeMessage from "../../hooks/useGetRealTimeMessage.jsx";
+
 
 const GROUP_WINDOW_MS = 5 * 60 * 1000;
 
@@ -81,7 +81,6 @@ const ThreadSkeleton = () => (
 );
 
 const Messages = () => {
-  useGetRealTimeMessage();
   const { isLoading, error, refetch } = useGetMessages();
   const { messages } = useSelector((store) => store.message);
   const { authUser, selectedUser } = useSelector((store) => store.user);
